@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="This site is about RockyTheDog and all his socials! Consider checking it out and taking a look around!">
 <meta name="twitter:image" content="https://rockythedawg.github.io/Furry-testing/assets/apple-touch-icon.png">
     <link rel="preload" href="assets/rocky-dr-pepper-banner.png" as="image">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=credits">
   </head>
   <body>
     <main class="stage" aria-label="Personal link page">
@@ -40,20 +40,19 @@
         </h1>
         <nav class="link-stack" id="socials" aria-label="Social and contact links"></nav>
 
-        <button class="about-trigger about-toggle signature-name" id="about-toggle" type="button" aria-haspopup="dialog" aria-controls="about-dialog">
-          Rocky
-        </button>
-        <button class="credits-toggle paw-button" id="credits-toggle" type="button" aria-expanded="false" aria-controls="credits-panel" aria-label="Open Rocky credits">
-          <span class="credits-label" aria-hidden="true">Rocky 🐾</span>
-        </button>
-
-        <aside class="credits-panel" id="credits-panel" aria-label="Credits" hidden>
-          <button class="credits-close" id="credits-close" type="button" aria-label="Close credits">
-            <span aria-hidden="true">x</span>
+        <div class="credits-corner">
+          <button class="credits-toggle paw-button" id="credits-toggle" type="button" aria-expanded="false" aria-controls="credits-panel">
+            <span class="credits-label">Credits <span aria-hidden="true">🐾</span></span>
           </button>
-          <h2>Credits</h2>
-          <ul id="credits"></ul>
-        </aside>
+
+          <aside class="credits-panel" id="credits-panel" aria-label="Credits" hidden>
+            <button class="credits-close" id="credits-close" type="button" aria-label="Close credits">
+              <span aria-hidden="true">×</span>
+            </button>
+            <h2>Credits</h2>
+            <ul id="credits"></ul>
+          </aside>
+        </div>
       </section>
 
       <dialog class="about-dialog" id="about-dialog" aria-label="About Me">
@@ -69,6 +68,6 @@
     </main>
       
     <script src="site.config.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=credits"></script>
   </body>
 </html>
