@@ -41,7 +41,7 @@ const siteConfig = {
     }
   ],
   credits: [
-    "Website made by RockyTheDog",
+    { label: "Website made by", author: "RockyTheDog" },
     "Background image by Himi"
   ]
 };
