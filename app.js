@@ -102,7 +102,14 @@ function applyConfig() {
   credits.innerHTML = "";
   siteConfig.credits.forEach((line) => {
     const item = document.createElement("li");
-    item.textContent = line;
+    if (line.author) {
+      item.className = "website-credit";
+      const author = document.createElement("span");
+      author.textContent = line.author;
+      item.append(line.label, " ", author);
+    } else {
+      item.textContent = line;
+    }
     credits.append(item);
   });
 }
@@ -112,24 +119,16 @@ function setupCredits() {
   const close = document.getElementById("credits-close");
   const panel = document.getElementById("credits-panel");
 
-  function setOpen(isOpen, restoreFocus = true) {
+  function setOpen(isOpen) {
     if (panel.hidden === !isOpen) return;
     panel.hidden = !isOpen;
     toggle.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) close.focus();
-    else if (restoreFocus) toggle.focus({ preventScroll: true });
+    else toggle.focus({ preventScroll: true });
   }
 
-  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  toggle.addEventListener("click", () => setOpen(true));
   close.addEventListener("click", () => setOpen(false));
-  // Click also covers touch, pen, and keyboard activation without dismissing on scroll.
-  document.addEventListener("click", (event) => {
-    if (panel.hidden || toggle.contains(event.target) || panel.contains(event.target)) return;
-    setOpen(false, panel.contains(document.activeElement));
-  });
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
 }
 
 function setupAbout() {
@@ -188,9 +187,7 @@ function setupAbout() {
 
   title.addEventListener("click", openAbout);
   close.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  dialog.addEventListener("cancel", (event) => event.preventDefault());
 }
 
 applyConfig();
