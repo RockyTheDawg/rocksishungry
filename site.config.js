@@ -1,9 +1,8 @@
 const siteConfig = {
+  name: "ROCKY!",
   pageTitle: 'Rocky "Rocks" TheDog Page!',
-  name: "Rocky's Website",
-  tagline: "This site keeps this Aussie tummy full",
   logoText: "Rocky",
-  backgroundImage: "assets/background-placeholder.png",
+  backgroundImage: "assets/rocky-dr-pepper-banner.png",
   profileImage: "",
   accent: "#ffd166",
   socials: [
@@ -25,7 +24,7 @@ const siteConfig = {
     {
       label: "Furtrack",
       image: "assets/furtrack-transparent-white.png",
-      url: "https://www.furtrack.com/user/RockyTheDog/uploads"
+      url: "https://www.furtrack.com/user/RockyTheDog/photography"
     }
   ],
   contacts: [
@@ -37,11 +36,12 @@ const siteConfig = {
     {
       label: "Telegram",
       image: "assets/telegram-white.svg",
-      value: "@rockythedog100"
+      value: "@rockythedog100",
+      url: "https://t.me/rockythedog100"
     }
   ],
   credits: [
     "Website made by RockyTheDog",
-    "Every site visit, funds Rocky’s food intake"
+    "Background image by Himi"
   ]
 };

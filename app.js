@@ -27,7 +27,7 @@ function setText(id, value) {
 function applyConfig() {
   document.title = siteConfig.pageTitle || siteConfig.name || "Personal links";
   document.documentElement.style.setProperty("--accent", siteConfig.accent || "#ffd166");
-  document.getElementById("background").src = siteConfig.backgroundImage || "assets/background-placeholder.png";
+  document.getElementById("background").src = siteConfig.backgroundImage || "assets/rocky-dr-pepper-banner.png";
 
   const profile = document.getElementById("profile");
   if (siteConfig.profileImage) {
@@ -38,7 +38,6 @@ function applyConfig() {
     profile.hidden = true;
   }
 
-  setText("tagline", siteConfig.tagline);
   setText("site-title", siteConfig.logoText || siteConfig.name);
 
   const socials = document.getElementById("socials");
@@ -49,18 +48,11 @@ function applyConfig() {
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", item.label);
+    link.ariaLabel = item.label;
     link.title = item.label;
-    if (item.image) {
-      const image = document.createElement("span");
-      image.className = "social-icon-image";
-      image.setAttribute("aria-hidden", "true");
-      image.style.setProperty("--icon-image", `url("${item.image}")`);
-      link.append(image);
-    } else {
-      link.insertAdjacentHTML("beforeend", icon(item.icon));
-    }
-
+  link.innerHTML = item.image
+  ? `<span class="social-icon-image" style="--icon-image: url('${item.image}')" aria-hidden="true"></span>`
+  : icon(item.icon);
     const label = document.createElement("span");
     label.textContent = item.label;
     link.append(label);
@@ -68,40 +60,40 @@ function applyConfig() {
   });
 
   siteConfig.contacts.forEach((item) => {
-    const pill = document.createElement("button");
-    pill.type = "button";
+    const pill = document.createElement(item.url ? "a" : "button");
     pill.className = "handle";
-    pill.title = `Copy ${item.label}`;
-    pill.setAttribute("aria-label", `${item.label}: ${item.value}`);
+    pill.title = item.url ? `Open ${item.label}` : `Copy ${item.label}`;
 
-    if (item.image) {
-      const image = document.createElement("span");
-      image.className = "handle-icon";
-      image.setAttribute("aria-hidden", "true");
-      image.style.setProperty("--icon-image", `url("${item.image}")`);
-      pill.append(image);
+    if (item.url) {
+      pill.href = item.url;
+      pill.target = "_blank";
+      pill.rel = "noopener noreferrer";
     } else {
-      pill.insertAdjacentHTML("beforeend", icon(item.icon));
+      pill.type = "button";
     }
 
-    const label = document.createElement("span");
-    label.className = "handle-name";
-    label.textContent = item.label;
-
+    pill.innerHTML = item.image
+      ? `<span class="handle-icon" style="--icon-image: url('${item.image}')" aria-hidden="true"></span>`
+      : icon(item.icon);
+    const name = document.createElement("span");
+    name.className = "handle-name";
+    name.textContent = item.label;
     const value = document.createElement("span");
     value.className = "handle-value";
     value.textContent = item.value;
-    pill.append(label, value);
+    pill.append(name, value);
 
-    pill.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(item.copyValue || item.value);
-      const original = value.textContent;
-      value.textContent = "Copied!";
-
-      setTimeout(() => {
-        value.textContent = original;
-      }, 1200);
-    });
+    if (!item.url) {
+      let resetLabel;
+      pill.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(item.copyValue || item.value);
+        clearTimeout(resetLabel);
+        value.textContent = "Copied!";
+        resetLabel = setTimeout(() => {
+          value.textContent = item.value;
+        }, 1200);
+      });
+    }
 
     socials.append(pill);
   });
@@ -120,13 +112,21 @@ function setupCredits() {
   const close = document.getElementById("credits-close");
   const panel = document.getElementById("credits-panel");
 
-  function setOpen(isOpen) {
+  function setOpen(isOpen, restoreFocus = true) {
+    if (panel.hidden === !isOpen) return;
     panel.hidden = !isOpen;
     toggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) close.focus();
+    else if (restoreFocus) toggle.focus({ preventScroll: true });
   }
 
   toggle.addEventListener("click", () => setOpen(panel.hidden));
   close.addEventListener("click", () => setOpen(false));
+  // Click also covers touch, pen, and keyboard activation without dismissing on scroll.
+  document.addEventListener("click", (event) => {
+    if (panel.hidden || toggle.contains(event.target)) return;
+    setOpen(false, panel.contains(document.activeElement));
+  });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);
   });
