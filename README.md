@@ -1,4 +1,4 @@
-<h1 align="center">Rocky's webpage!</h1>
+<h1 align="center">Rocky "Rocks" TheDog Page!</h1>
 
 Rocky's official website for links, socials, and contact info.
 
@@ -11,9 +11,9 @@ This site is about RockyTheDog and all his socials. Consider checking it out and
 <h2 align="center">Links</h2>
 
 - [Instagram](https://instagram.com/mrrockythedog)
-- [X](https://x.com/SmackerTheDog)
+- [Steam](https://steamcommunity.com/profiles/76561199503565317/)
 - [TikTok](https://tiktok.com/@SmackerTheDog)
-- [YouTube](https://youtube.com/@rockythedog360)
+- [Furtrack](https://www.furtrack.com/user/RockyTheDog/uploads)
 
 <h2 align="center">Contact</h2>
 

@@ -25,7 +25,7 @@ function setText(id, value) {
 }
 
 function applyConfig() {
-  document.title = siteConfig.name || "Personal links";
+  document.title = siteConfig.pageTitle || siteConfig.name || "Personal links";
   document.documentElement.style.setProperty("--accent", siteConfig.accent || "#ffd166");
   document.getElementById("background").src = siteConfig.backgroundImage || "assets/background-placeholder.png";
 
@@ -48,43 +48,63 @@ function applyConfig() {
     link.className = "icon-button";
     link.href = item.url;
     link.target = "_blank";
-    link.rel = "noreferrer";
-    link.ariaLabel = item.label;
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", item.label);
     link.title = item.label;
-  link.innerHTML = item.image
-  ? `<img class="social-icon-image" src="${item.image}" alt="">`
-  : icon(item.icon);
+    if (item.image) {
+      const image = document.createElement("span");
+      image.className = "social-icon-image";
+      image.setAttribute("aria-hidden", "true");
+      image.style.setProperty("--icon-image", `url("${item.image}")`);
+      link.append(image);
+    } else {
+      link.insertAdjacentHTML("beforeend", icon(item.icon));
+    }
+
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    link.append(label);
     socials.append(link);
   });
 
-  const contacts = document.getElementById("contacts");
-  contacts.innerHTML = "";
- siteConfig.contacts.forEach((item) => {
-  const pill = document.createElement("button");
-  pill.type = "button";
-  pill.className = "handle";
-  pill.title = `Copy ${item.label}`;
+  siteConfig.contacts.forEach((item) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "handle";
+    pill.title = `Copy ${item.label}`;
+    pill.setAttribute("aria-label", `${item.label}: ${item.value}`);
 
-  const contactIcon = item.image
-    ? `<img class="handle-icon" src="${item.image}" alt="" aria-hidden="true">`
-    : icon(item.icon);
+    if (item.image) {
+      const image = document.createElement("span");
+      image.className = "handle-icon";
+      image.setAttribute("aria-hidden", "true");
+      image.style.setProperty("--icon-image", `url("${item.image}")`);
+      pill.append(image);
+    } else {
+      pill.insertAdjacentHTML("beforeend", icon(item.icon));
+    }
 
-  pill.innerHTML = `${contactIcon}<span>${item.value}</span>`;
+    const label = document.createElement("span");
+    label.className = "handle-name";
+    label.textContent = item.label;
 
-  pill.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(item.copyValue || item.value);
+    const value = document.createElement("span");
+    value.className = "handle-value";
+    value.textContent = item.value;
+    pill.append(label, value);
 
-    const text = pill.querySelector("span");
-    const original = text.textContent;
-    text.textContent = "Copied!";
+    pill.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(item.copyValue || item.value);
+      const original = value.textContent;
+      value.textContent = "Copied!";
 
-    setTimeout(() => {
-      text.textContent = original;
-    }, 1200);
+      setTimeout(() => {
+        value.textContent = original;
+      }, 1200);
+    });
+
+    socials.append(pill);
   });
-
-  contacts.append(pill);
-});
 
   const credits = document.getElementById("credits");
   credits.innerHTML = "";
