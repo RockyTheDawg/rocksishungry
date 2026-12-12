@@ -35,6 +35,16 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+a,
+a:visited {
+  color: var(--ink);
+}
+
+a:hover,
+a:active {
+  color: #754a3e;
+}
+
 .stage {
   position: relative;
   min-height: 100svh;
@@ -84,6 +94,20 @@ a {
   font-size: clamp(4.5rem, 10vw, 7rem);
   line-height: 1.05;
   letter-spacing: 0;
+}
+
+.about-trigger {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.logo .about-trigger {
+  line-height: inherit;
 }
 
 [hidden] { display: none !important; }
@@ -264,6 +288,9 @@ svg {
   .credits-toggle {
     bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
   }
+  .about-toggle {
+    bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 520px) {
@@ -317,6 +344,15 @@ svg {
   gap: 10px;
   font-size: 2rem;
 }
+
+.about-toggle {
+  position: fixed;
+  z-index: 5;
+  right: max(68px, calc(50px + env(safe-area-inset-right)));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  text-shadow: 0 0 3px #f3e1d5, 0 0 6px #f3e1d5;
+}
+
 .credits-toggle.paw-button:hover,
 .credits-toggle.paw-button:focus-visible {
   transform: none !important;
@@ -327,6 +363,75 @@ svg {
 .signature-name {
   font: 600 2.4rem/1.1 "Caveat", cursive;
   color: var(--ink);
+}
+
+.about-dialog {
+  position: fixed;
+  width: min(680px, calc(100vw - 32px));
+  max-width: 680px;
+  max-height: min(82svh, 760px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 40px);
+  overflow-y: auto;
+  border: 1px solid rgba(88, 61, 56, 0.24);
+  border-radius: 22px;
+  color: var(--ink);
+  background: #fff8f1;
+  box-shadow: 0 24px 80px rgba(45, 28, 24, 0.28);
+}
+
+.about-dialog::backdrop {
+  background: rgba(42, 28, 25, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.about-dialog h2 {
+  margin: 0 48px 20px 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+}
+
+.about-dialog p {
+  margin: 0 0 1.15em;
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.about-dialog .about-paw {
+  margin: 1em 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.about-dialog a,
+.about-dialog a:visited,
+.about-dialog a:hover,
+.about-dialog a:active {
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: #9a6e52;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.about-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
 }
 
 button:focus-visible, a:focus-visible {

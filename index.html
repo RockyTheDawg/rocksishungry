@@ -35,21 +35,36 @@
 
       <section class="identity" aria-labelledby="site-title">
         <img class="profile" id="profile" src="" alt="">
-        <h1 class="logo" id="site-title"></h1>
+        <h1 class="logo">
+          <button class="about-trigger" id="site-title" type="button" aria-haspopup="dialog" aria-controls="about-dialog"></button>
+        </h1>
         <nav class="link-stack" id="socials" aria-label="Social and contact links"></nav>
 
-  <button class="credits-toggle paw-button" id="credits-toggle" type="button" aria-expanded="false" aria-controls="credits-panel" aria-label="Open credits">
-  <span class="signature-name">Rocky</span><span aria-hidden="true">🐾</span>
-</button>
-
-      <aside class="credits-panel" id="credits-panel" aria-label="Credits" hidden>
-        <button class="credits-close" id="credits-close" type="button" aria-label="Close credits">
-          <span aria-hidden="true">x</span>
+        <button class="about-trigger about-toggle signature-name" id="about-toggle" type="button" aria-haspopup="dialog" aria-controls="about-dialog">
+          Rocky
         </button>
-        <h2>Credits</h2>
-        <ul id="credits"></ul>
-      </aside>
+        <button class="credits-toggle paw-button" id="credits-toggle" type="button" aria-expanded="false" aria-controls="credits-panel" aria-label="Open credits">
+          <span aria-hidden="true">🐾</span>
+        </button>
+
+        <aside class="credits-panel" id="credits-panel" aria-label="Credits" hidden>
+          <button class="credits-close" id="credits-close" type="button" aria-label="Close credits">
+            <span aria-hidden="true">x</span>
+          </button>
+          <h2>Credits</h2>
+          <ul id="credits"></ul>
+        </aside>
       </section>
+
+      <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
+        <button class="about-close" id="about-close" type="button" aria-label="Close About Me">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="about-title">ABOUT ME!</h2>
+        <p>Bonjour! I’m Rocky, I’m a computer science major, furry (duh) and editor. The guy who made this website! This website was an inspiration of Warzy. A little known fact about me is I hail from the north of Canada before moving to the states officially in 2024. I became a furry in 2024 around July thanks to Little Alpha Pup video. I went to TWO furry cons, PDFC which was my first ever con, and then later that year I was granted the opportunity to go to TFF where I met more fuzzies! Little about me, I am a handler, photographer and coder in my free time. If you wanna check out my full project list- feel free to check out my <a href="https://github.com/RockyTheDawg" target="_blank" rel="noopener noreferrer">GitHub</a>! Time for me to em-bark</p>
+        <p class="about-paw">🐾</p>
+        <p>on my next adventure! Have a woof-derful rest of your day, stay pawsitive, and awoo-voir until next time!</p>
+      </dialog>
     </main>
       
     <script src="site.config.js"></script>

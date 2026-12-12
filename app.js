@@ -132,5 +132,23 @@ function setupCredits() {
   });
 }
 
+function setupAbout() {
+  const dialog = document.getElementById("about-dialog");
+  const close = document.getElementById("about-close");
+  const triggers = [document.getElementById("site-title"), document.getElementById("about-toggle")];
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (!dialog.open) dialog.showModal();
+    });
+  });
+
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 applyConfig();
 setupCredits();
+setupAbout();
