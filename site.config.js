@@ -1,4 +1,5 @@
 const siteConfig = {
+  pageTitle: 'Rocky "Rocks" TheDog Page!',
   name: "Rocky's Website",
   tagline: "This site keeps this Aussie tummy full",
   logoText: "Rocky",
