@@ -355,10 +355,15 @@ svg {
   font-size: 2rem;
 }
 
+.credits-label {
+  font: 600 2.4rem/1 "Caveat", cursive;
+  white-space: nowrap;
+}
+
 .about-toggle {
   position: fixed;
   z-index: 5;
-  right: max(68px, calc(50px + env(safe-area-inset-right)));
+  right: max(160px, calc(142px + env(safe-area-inset-right)));
   bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
   text-shadow: 0 0 3px #f3e1d5, 0 0 6px #f3e1d5;
 }
