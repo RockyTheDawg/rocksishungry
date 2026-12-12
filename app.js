@@ -135,14 +135,58 @@ function setupCredits() {
 function setupAbout() {
   const dialog = document.getElementById("about-dialog");
   const close = document.getElementById("about-close");
+  const copy = document.getElementById("about-copy");
   const triggers = [document.getElementById("site-title"), document.getElementById("about-toggle")];
+  const typingTargets = [...copy.querySelectorAll("[data-typing-text]")];
+  const typingDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 35;
+  let typingStarted = false;
 
-  triggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      if (!dialog.open) dialog.showModal();
+  function startTyping() {
+    if (typingStarted) return;
+    typingStarted = true;
+    copy.setAttribute("aria-busy", "true");
+
+    const chunks = typingTargets.map((element) => {
+      const characters = Array.from(element.textContent);
+      element.textContent = "";
+      return { element, characters, index: 0 };
     });
-  });
 
+    if (typingDelay === 0) {
+      chunks.forEach(({ element, characters }) => {
+        element.textContent = characters.join("");
+      });
+      copy.setAttribute("aria-busy", "false");
+      return;
+    }
+
+    let chunkIndex = 0;
+    function typeNextCharacter() {
+      while (chunkIndex < chunks.length && chunks[chunkIndex].index === chunks[chunkIndex].characters.length) {
+        chunkIndex += 1;
+      }
+
+      if (chunkIndex === chunks.length) {
+        copy.setAttribute("aria-busy", "false");
+        return;
+      }
+
+      const chunk = chunks[chunkIndex];
+      chunk.element.append(chunk.characters[chunk.index]);
+      chunk.index += 1;
+      copy.scrollTop = copy.scrollHeight;
+      window.setTimeout(typeNextCharacter, typingDelay);
+    }
+
+    typeNextCharacter();
+  }
+
+  function openAbout() {
+    if (!dialog.open) dialog.showModal();
+    startTyping();
+  }
+
+  triggers.forEach((trigger) => trigger.addEventListener("click", openAbout));
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
