@@ -138,13 +138,13 @@ a:active {
 .handle {
   display: grid;
   flex: 0 0 clamp(58px, 8vw, 76px);
-  grid-template-rows: 32px 28px 34px;
-  align-content: center;
+  grid-template-rows: 32px 2.4em minmax(2.4em, auto);
+  align-content: stretch;
   align-items: end;
   justify-items: center;
   gap: 2px;
   min-width: 0;
-  height: 108px;
+  height: auto;
   min-height: 108px;
   padding: 4px;
   border: 0;
@@ -212,7 +212,10 @@ svg {
 }
 .icon-button span,
 .handle span {
+  max-width: 100%;
+  min-width: 0;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .handle-value {
@@ -356,7 +359,7 @@ svg {
   position: fixed;
   z-index: 5;
   right: max(68px, calc(50px + env(safe-area-inset-right)));
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
   text-shadow: 0 0 3px #f3e1d5, 0 0 6px #f3e1d5;
 }
 
@@ -377,7 +380,6 @@ svg {
   width: min(680px, calc(100vw - 32px));
   max-width: 680px;
   max-height: min(82svh, 760px);
-  display: flex;
   flex-direction: column;
   margin: auto;
   padding: clamp(24px, 5vw, 40px);
@@ -389,6 +391,10 @@ svg {
   box-shadow: 0 24px 80px rgba(45, 28, 24, 0.28);
   font-family: "Courier New", Courier, monospace;
   text-align: center;
+}
+
+.about-dialog[open] {
+  display: flex;
 }
 
 .about-dialog::backdrop {
