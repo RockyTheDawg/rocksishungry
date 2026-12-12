@@ -230,29 +230,33 @@ svg {
   flex: 0 0 auto;
 }
 
-.credits-toggle {
+.credits-corner {
+  --credits-bottom: max(12px, env(safe-area-inset-bottom));
   position: fixed;
   z-index: 5;
   right: max(18px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
-  min-height: 48px;
-  padding: 0;
+  bottom: var(--credits-bottom);
+  display: flex;
+}
+
+.credits-toggle {
   font: inherit;
   cursor: pointer;
 }
 
 .credits-panel {
-  position: fixed;
-  z-index: 5;
-  right: max(18px, env(safe-area-inset-right));
-  top: max(72px, calc(56px + env(safe-area-inset-top)));
-  width: min(340px, calc(100% - 36px));
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(310px, calc(100vw - 36px));
+  max-height: calc(100svh - var(--credits-bottom) - 100% - 24px - env(safe-area-inset-top));
+  overflow-y: auto;
   color: var(--ink);
-  padding: 18px 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  text-shadow: 0 0 3px #f3e1d5, 0 0 6px #f3e1d5;
+  padding: 18px 20px;
+  border: 1px solid rgba(88, 61, 56, 0.24);
+  border-radius: 18px;
+  background: #fff8f1;
+  box-shadow: 0 6px 24px rgba(45, 28, 24, 0.14);
 }
 
 .credits-panel h2 {
@@ -273,8 +277,8 @@ svg {
 
 .credits-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 5px;
+  right: 6px;
   width: 44px;
   height: 44px;
   display: grid;
@@ -286,8 +290,18 @@ svg {
   cursor: pointer;
 }
 
-.credits-close span {
-  transform: translateY(-1px);
+.credits-panel .credits-close:focus-visible {
+  outline-offset: -5px;
+  border-radius: 12px;
+}
+
+@media (min-width: 768px) and (max-width: 1152px) {
+  .credits-panel {
+    /* Leave room for the six centered social links. */
+    width: calc(26vw - 36px);
+    padding-inline: 14px;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 767px) {
@@ -295,11 +309,8 @@ svg {
     padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(var(--dock-space), env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .identity { min-height: calc(100svh - 24px - var(--dock-space)); }
-  .credits-toggle {
-    bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
-  }
-  .about-toggle {
-    bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
+  .credits-corner {
+    --credits-bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
   }
 }
 
@@ -360,24 +371,12 @@ svg {
   white-space: nowrap;
 }
 
-.about-toggle {
-  position: fixed;
-  z-index: 5;
-  right: max(160px, calc(142px + env(safe-area-inset-right)));
-  bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
-  text-shadow: 0 0 3px #f3e1d5, 0 0 6px #f3e1d5;
-}
-
 .credits-toggle.paw-button:hover,
 .credits-toggle.paw-button:focus-visible {
   transform: none !important;
   animation: none !important;
   background: transparent !important;
   box-shadow: none !important;
-}
-.signature-name {
-  font: 600 2.4rem/1.1 "Caveat", cursive;
-  color: var(--ink);
 }
 
 .about-dialog {

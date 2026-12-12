@@ -124,7 +124,7 @@ function setupCredits() {
   close.addEventListener("click", () => setOpen(false));
   // Click also covers touch, pen, and keyboard activation without dismissing on scroll.
   document.addEventListener("click", (event) => {
-    if (panel.hidden || toggle.contains(event.target)) return;
+    if (panel.hidden || toggle.contains(event.target) || panel.contains(event.target)) return;
     setOpen(false, panel.contains(document.activeElement));
   });
   window.addEventListener("keydown", (event) => {
@@ -136,7 +136,7 @@ function setupAbout() {
   const dialog = document.getElementById("about-dialog");
   const close = document.getElementById("about-close");
   const copy = document.getElementById("about-copy");
-  const triggers = [document.getElementById("site-title"), document.getElementById("about-toggle")];
+  const title = document.getElementById("site-title");
   const typingTargets = [...copy.querySelectorAll("[data-typing-text]")];
   const typingDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 35;
   let typingStarted = false;
@@ -186,7 +186,7 @@ function setupAbout() {
     startTyping();
   }
 
-  triggers.forEach((trigger) => trigger.addEventListener("click", openAbout));
+  title.addEventListener("click", openAbout);
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
