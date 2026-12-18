@@ -136,57 +136,72 @@ function setupAbout() {
   const close = document.getElementById("about-close");
   const copy = document.getElementById("about-copy");
   const title = document.getElementById("site-title");
-  const typingTargets = [...copy.querySelectorAll("[data-typing-text]")];
+  const chunks = [...copy.querySelectorAll("[data-typing-text]")].map((element) => ({
+    element,
+    characters: Array.from(element.textContent)
+  }));
   const typingDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 35;
-  let typingStarted = false;
+  let typingTimer = null;
+
+  function stopTyping() {
+    window.clearTimeout(typingTimer);
+    typingTimer = null;
+    copy.setAttribute("aria-busy", "false");
+  }
+
+  function showFullText() {
+    chunks.forEach(({ element, characters }) => {
+      element.textContent = characters.join("");
+    });
+    copy.scrollTop = 0;
+    stopTyping();
+  }
 
   function startTyping() {
-    if (typingStarted) return;
-    typingStarted = true;
+    if (typingDelay === 0) return showFullText();
     copy.setAttribute("aria-busy", "true");
-
-    const chunks = typingTargets.map((element) => {
-      const characters = Array.from(element.textContent);
+    chunks.forEach(({ element }) => {
       element.textContent = "";
-      return { element, characters, index: 0 };
     });
 
-    if (typingDelay === 0) {
-      chunks.forEach(({ element, characters }) => {
-        element.textContent = characters.join("");
-      });
-      copy.setAttribute("aria-busy", "false");
-      return;
-    }
-
     let chunkIndex = 0;
+    let characterIndex = 0;
     function typeNextCharacter() {
-      while (chunkIndex < chunks.length && chunks[chunkIndex].index === chunks[chunkIndex].characters.length) {
+      while (chunkIndex < chunks.length && characterIndex === chunks[chunkIndex].characters.length) {
         chunkIndex += 1;
+        characterIndex = 0;
       }
 
-      if (chunkIndex === chunks.length) {
-        copy.setAttribute("aria-busy", "false");
-        return;
-      }
+      if (chunkIndex === chunks.length) return stopTyping();
 
       const chunk = chunks[chunkIndex];
-      chunk.element.append(chunk.characters[chunk.index]);
-      chunk.index += 1;
+      chunk.element.append(chunk.characters[characterIndex]);
+      characterIndex += 1;
       copy.scrollTop = copy.scrollHeight;
-      window.setTimeout(typeNextCharacter, typingDelay);
+      typingTimer = window.setTimeout(typeNextCharacter, typingDelay);
     }
 
     typeNextCharacter();
   }
 
   function openAbout() {
-    if (!dialog.open) dialog.showModal();
+    if (dialog.open) return;
+    dialog.showModal();
     startTyping();
   }
 
   title.addEventListener("click", openAbout);
-  close.addEventListener("click", () => dialog.close());
+  close.addEventListener("click", () => {
+    stopTyping();
+    dialog.close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    // The dialog initially focuses the X. Enter skips typing instead of activating it.
+    if (typingTimer === null && event.target.closest("a")) return;
+    event.preventDefault();
+    if (typingTimer !== null) showFullText();
+  });
   dialog.addEventListener("cancel", (event) => event.preventDefault());
 }
 
